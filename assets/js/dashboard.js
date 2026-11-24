@@ -13,7 +13,7 @@ let memberships = [];
 
 const statusText = s => s === 'published' ? 'منشورة' : s === 'in_progress' ? 'قيد المتابعة' : s === 'closed' ? 'مغلقة' : 'مسودة';
 const statusClass = s => s === 'published' ? 'published' : s === 'open' ? 'open' : s === 'in_progress' ? 'in_progress' : s === 'closed' ? 'closed' : 'draft';
-const profileUrl = username => new URL(`p.html?u=${encodeURIComponent(username)}`, location.href).href;
+const profileUrl = username => new URL(`/p/${encodeURIComponent(username)}`, location.origin).href;
 const safeHref = value => {
   try { const u = new URL(String(value || '')); return ['http:', 'https:', 'mailto:', 'tel:'].includes(u.protocol) ? u.href : ''; }
   catch { return /^(mailto:|tel:)/i.test(String(value || '')) ? String(value) : ''; }

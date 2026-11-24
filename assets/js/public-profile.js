@@ -2,7 +2,14 @@ import { $, supabase, isConfigured, esc, safeUrl, initials } from './core.js';
 import { renderLinkIcon } from './link-icons.js';
 
 if(document.documentElement.dataset.maintenance!=='true'){
-const username=(new URLSearchParams(location.search).get('u')||'').toLowerCase().trim();
+function getProfileUsername(){
+ const legacy=new URLSearchParams(location.search).get('u')||'';
+ const routeMatch=location.pathname.match(/^\/p\/([^/]+)\/?$/i);
+ let routed='';
+ if(routeMatch){try{routed=decodeURIComponent(routeMatch[1]);}catch{routed=routeMatch[1];}}
+ return (routed||legacy).toLowerCase().trim();
+}
+const username=getProfileUsername();
 function fail(title,body){$('#publicShell').innerHTML=`<section class="not-found"><div class="brand-mark" style="margin:0 auto 18px">L</div><h1>${esc(title)}</h1><p class="muted">${esc(body)}</p><a class="btn btn-primary" href="index.html">اعرف أكتر عن Linkora ↗</a></section>`;document.title=`${title} — Linkora`;}
 function openAvatar(src){if(!src)return;$('#avatarZoom').src=src;$('#avatarLightbox').hidden=false;document.body.style.overflow='hidden';}
 function closeAvatar(){ $('#avatarLightbox').hidden=true;$('#avatarZoom').removeAttribute('src');document.body.style.overflow=''; }

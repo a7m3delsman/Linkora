@@ -38,7 +38,7 @@ function collectFollowerCounts(){
 }
 
 function currentTheme(){ return { accent:val('accent')||presets.aurora.accent, accent2:val('accent2')||presets.aurora.accent2, background:val('background')||presets.aurora.background, mode:val('mode'), animation:val('animation'), card:val('card'), linkCardStyle:val('linkCardStyle')||'glass', linkAnimation:val('linkAnimation')||'lift', avatarPosition:['left','right','center'].includes(val('avatarPosition'))?val('avatarPosition'):'center', avatarSize:Math.min(156,Math.max(84,Number(val('avatarSize'))||112)), avatarAnimation:['float','breathe','glow','sway','none'].includes(val('avatarAnimation'))?val('avatarAnimation'):'float', linkScale:Math.min(110,Math.max(90,Number(val('linkScale'))||100)), pageBackgroundUrl:val('pageBackgroundUrl').trim(), frameBackgroundUrl:val('frameBackgroundUrl').trim(), cardLanguage:val('cardLanguage')||'ar', followerCounts:collectFollowerCounts() }; }
-function shareUrl(){ const slug=cleanSlug(val('username')); return slug ? `${new URL('p.html',location.href).href}?u=${encodeURIComponent(slug)}` : ''; }
+function shareUrl(){ const slug=cleanSlug(val('username')); return slug ? new URL(`/p/${encodeURIComponent(slug)}`,location.origin).href : ''; }
 function updateShare(){ const url=shareUrl(); $('#shareUrl').value=url; $('#openPublicBtn').href=url || 'p.html'; $('#openPageLink').href=url || 'p.html'; }
 function syncPublish(v){ $('#publishToggle').checked=v; $('#publishBottom').checked=v; }
 function updatePreview(){
